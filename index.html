@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>jQuery Mobile Demo</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="https://placehold.co/180x180/png">
+
+  <!-- jQuery + jQuery Mobile -->
+  <link rel="stylesheet" href="https://code.jquery.com/mobile/1.2.1/jquery.mobile-1.2.1.min.css" />
+  <script src="https://code.jquery.com/jquery-1.8.3.min.js"></script>
+  <script src="https://code.jquery.com/mobile/1.2.1/jquery.mobile-1.2.1.min.js"></script>
+
+  <style>
+    body { font-family: Arial, sans-serif; }
+    .center-img { text-align: center; margin: 1em 0; }
+    .center-img img { max-width: 90%; }
+  </style>
+</head>
+<body>
+
+<!-- Home Page -->
+<div data-role="page" id="pg_home">
+  <div data-role="header" data-theme="b">
+    <h1>jQuery Mobile Demo</h1>
+  </div>
+
+  <div data-role="content">
+    <div class="center-img">
+      <img src="https://placehold.co/300x200" alt="Welcome Image" />
+    </div>
+    <p>Explore the classic jQuery Mobile widgets and features:</p>
+    <ul data-role="listview" data-inset="true">
+      <li><a href="#buttons">Buttons & Links</a></li>
+      <li><a href="#forms">Forms & Inputs</a></li>
+      <li><a href="#listviews">Listviews</a></li>
+      <li><a href="#collapsibles">Collapsibles</a></li>
+      <li><a href="#panels">Panels</a></li>
+      <li><a href="#dialogs">Dialogs</a></li>
+      <li><a href="#audio_demo">Media</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- Buttons Page -->
+<div data-role="page" id="buttons">
+  <div data-role="header" data-theme="b">
+    <a href="#pg_home" data-icon="back">Back</a>
+    <h1>Buttons & Links</h1>
+  </div>
+  <div data-role="content">
+    <p>Various buttons and styles:</p>
+    <a href="#" data-role="button">Normal Button</a>
+    <a href="#" data-role="button" data-theme="b">Themed Button</a>
+    <a href="#" data-role="button" data-icon="star">Button with Icon</a>
+    <a href="#" data-role="button" data-icon="arrow-r" data-iconpos="right">Icon Right</a>
+  </div>
+</div>
+
+<!-- Forms Page -->
+<div data-role="page" id="forms">
+  <div data-role="header" data-theme="b">
+    <a href="#pg_home" data-icon="back">Back</a>
+    <h1>Forms & Inputs</h1>
+  </div>
+  <div data-role="content">
+    <form>
+      <label for="textinput">Text Input:</label>
+      <input type="text" name="textinput" id="textinput" value="" placeholder="Type here..." />
+
+      <label for="textarea">Textarea:</label>
+      <textarea name="textarea" id="textarea" placeholder="Multi-line text"></textarea>
+
+      <fieldset data-role="controlgroup">
+        <legend>Choose an option:</legend>
+        <input type="radio" name="radio-choice" id="radio-choice-1" value="choice-1" checked="checked" />
+        <label for="radio-choice-1">Choice 1</label>
+        <input type="radio" name="radio-choice" id="radio-choice-2" value="choice-2" />
+        <label for="radio-choice-2">Choice 2</label>
+      </fieldset>
+
+      <fieldset data-role="controlgroup">
+        <legend>Check these boxes:</legend>
+        <input type="checkbox" name="checkbox-1" id="checkbox-1" />
+        <label for="checkbox-1">Check 1</label>
+        <input type="checkbox" name="checkbox-2" id="checkbox-2" />
+        <label for="checkbox-2">Check 2</label>
+      </fieldset>
+
+      <label for="slider">Slider:</label>
+      <input type="range" name="slider" id="slider" value="50" min="0" max="100" />
+
+      <input type="submit" value="Submit" data-theme="b" />
+    </form>
+  </div>
+</div>
+
+<!-- Listviews Page -->
+<div data-role="page" id="listviews">
+  <div data-role="header" data-theme="b">
+    <a href="#pg_home" data-icon="back">Back</a>
+    <h1>Listviews</h1>
+  </div>
+  <div data-role="content">
+    <ul data-role="listview" data-inset="true">
+      <li><a href="#">Simple Item</a></li>
+      <li><a href="#">Item with icon</a></li>
+      <li><a href="#">Item with count <span class="ui-li-count">3</span></a></li>
+      <li><a href="#">Divider</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- Collapsibles Page -->
+<div data-role="page" id="collapsibles">
+  <div data-role="header" data-theme="b">
+    <a href="#pg_home" data-icon="back">Back</a>
+    <h1>Collapsibles</h1>
+  </div>
+  <div data-role="content">
+    <div data-role="collapsible">
+      <h3>Section 1</h3>
+      <p>This is content for section 1.</p>
+    </div>
+    <div data-role="collapsible">
+      <h3>Section 2</h3>
+      <p>This is content for section 2.</p>
+    </div>
+    <div data-role="collapsible-set">
+      <div data-role="collapsible">
+        <h3>Collapsible Set 1</h3>
+        <p>Inside a collapsible set.</p>
+      </div>
+      <div data-role="collapsible">
+        <h3>Collapsible Set 2</h3>
+        <p>Another inside collapsible set.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Panels Page -->
+<div data-role="page" id="panels">
+  <div data-role="header" data-theme="b">
+    <a href="#pg_home" data-icon="back">Back</a>
+    <h1>Panels</h1>
+    <a href="#myPanel" data-role="button" data-icon="gear" data-iconpos="notext">Open Panel</a>
+  </div>
+  <div data-role="content">
+    <p>Swipe from left or tap the button to open the panel.</p>
+  </div>
+  <div data-role="panel" id="myPanel" data-display="reveal">
+    <h3>Panel Content</h3>
+    <p>This is a side panel with some links:</p>
+    <ul data-role="listview">
+      <li><a href="#">Link 1</a></li>
+      <li><a href="#">Link 2</a></li>
+      <li><a href="#">Link 3</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- Dialogs Page -->
+<div data-role="page" id="dialogs">
+  <div data-role="header" data-theme="b">
+    <a href="#pg_home" data-icon="back">Back</a>
+    <h1>Dialogs</h1>
+  </div>
+  <div data-role="content">
+    <p>Click the button to open a dialog:</p>
+    <a href="#myDialog" data-role="button" data-rel="dialog">Open Dialog</a>
+  </div>
+</div>
+
+<div data-role="page" id="myDialog" data-role="dialog">
+  <div data-role="header" data-theme="b">
+    <h1>Dialog</h1>
+  </div>
+  <div data-role="content">
+    <p>This is a classic jQuery Mobile dialog!</p>
+    <a href="#dialogs" data-role="button">Close</a>
+  </div>
+</div>
+
+<!-- Audio Page -->
+<div data-role="page" id="audio_demo">
+  <div data-role="header" data-theme="b">
+    <a href="#pg_home" data-icon="back">Back</a>
+    <h1>Media Demo</h1>
+  </div>
+  <div data-role="content">
+    <p>HTML5 audio demo:</p>
+    <audio controls>
+      <source src="https://www.w3schools.com/html/horse.ogg" type="audio/ogg">
+      <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
+      Your browser does not support the audio element.
+    </audio>
+  </div>
+</div>
+
+</body>
+</html>
